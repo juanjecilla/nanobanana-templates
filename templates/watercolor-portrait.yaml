@@ -1,0 +1,23 @@
+id: watercolor-portrait
+name: Retrato en acuarela
+description: Convierte una descripción de una persona en un retrato artístico estilo acuarela.
+category: Retratos
+model: googleai/gemini-2.5-flash-image
+aspectRatio: "1:1"
+prompt: |
+  A beautiful watercolor painting portrait of {{.subject}}, soft pastel colors,
+  visible loose brush strokes, paper texture, {{.mood}} mood, fine art illustration,
+  high detail, elegant lighting.
+variables:
+  - name: subject
+    label: Sujeto
+    type: textarea
+    required: true
+    placeholder: "una mujer joven con el pelo rizado y una chaqueta roja"
+    help: Describe a la persona o personaje que quieres retratar.
+  - name: mood
+    label: Estado de ánimo
+    type: select
+    required: false
+    default: sereno
+    options: ["alegre", "melancólico", "misterioso", "sereno", "enérgico"]

@@ -1,0 +1,26 @@
+id: cyberpunk-city
+name: Ciudad cyberpunk
+description: Genera un paisaje urbano futurista de estilo cyberpunk a partir de un lugar y una hora del día.
+category: Paisajes
+model: googleai/gemini-2.5-flash-image
+aspectRatio: "16:9"
+prompt: |
+  A cyberpunk cityscape of {{.place}} at {{.timeOfDay}}, neon lights reflecting on
+  wet streets, towering holographic billboards, flying vehicles, dense fog,
+  cinematic composition, highly detailed, {{.extra}}
+variables:
+  - name: place
+    label: Lugar
+    type: text
+    required: true
+    placeholder: "Tokio"
+  - name: timeOfDay
+    label: Momento del día
+    type: select
+    default: noche
+    options: ["amanecer", "atardecer", "noche", "madrugada"]
+  - name: extra
+    label: Detalles adicionales
+    type: text
+    required: false
+    placeholder: "lluvia intensa, mucha gente con paraguas"

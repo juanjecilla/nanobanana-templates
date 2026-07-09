@@ -1,0 +1,21 @@
+id: product-mockup
+name: Mockup de producto
+description: Fotografía de producto de estudio, lista para catálogo o e-commerce.
+category: Producto
+model: googleai/gemini-2.5-flash-image
+aspectRatio: "4:5"
+prompt: |
+  Professional studio product photography of {{.product}}, on a {{.background}}
+  background, soft box lighting, subtle shadow, ultra sharp focus, commercial
+  advertising style, no text, no watermark.
+variables:
+  - name: product
+    label: Producto
+    type: text
+    required: true
+    placeholder: "una botella de perfume de vidrio azul"
+  - name: background
+    label: Fondo
+    type: select
+    default: "gris neutro degradado"
+    options: ["blanco puro", "gris neutro degradado", "mármol negro", "madera clara"]
